@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Madhav Hadagali | Mechanical & Biomedical Engineering Portfolio</title>
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* ==========================================================================
+           1. CORE STYLES & CSS VARIABLES
+           ========================================================================== */
+        :root {
+            --bg-dark: #080b11;
+            --bg-card: #101622;
+            --bg-card-hover: #161e2e;
+            --border-color: #1e293b;
+            --border-glow: #334155;
+            
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --text-dim: #64748b;
+            
+            --accent-blue: #00f0ff;
+            --accent-violet: #8b5cf6;
+            --accent-emerald: #10b981;
+            
+            --gradient-accent: linear-gradient(135deg, var(--accent-blue) 0%, var(--accent-violet) 100%);
+            --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* Ambient Glow Background Effects */
+        .glow-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .glow-1 {
+            position: absolute;
+            top: -10%;
+            left: -10%;
+            width: 50vw;
+            height: 50vw;
+            background: radial-gradient(circle, rgba(0, 240, 255, 0.08) 0%, rgba(0,0,0,0) 70%);
+        }
+        .glow-2 {
+            position: absolute;
+            bottom: -10%;
+            right: -10%;
+            width: 60vw;
+            height: 60vw;
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.08) 0%, rgba(0,0,0,0) 70%);
+        }
+
+        /* Layout Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ==========================================================================
+           2. NAVIGATION BAR
+           ========================================================================== */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 100;
+            background: rgba(8, 11, 17, 0.8);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .nav-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+        .logo {
+            font-weight: 800;
+            font-size: 1.4rem;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .logo-badge {
+            background: var(--gradient-accent);
+            color: #000;
+            font-size: 0.8rem;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 800;
+            font-family: var(--font-mono);
+        }
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        .nav-links a {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            transition: color 0.3s ease;
+        }
+        .nav-links a:hover {
+            color: var(--accent-blue);
+        }
+        .nav-cta {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-color);
+            padding: 8px 18px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+        .nav-cta:hover {
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.2);
+            color: var(--accent-blue);
+        }
+
+        /* ==========================================================================
+           3. HERO & BIO SECTION
+           ========================================================================== */
+        #home {
+            padding: 160px 0 100px;
+        }
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        .tag-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(0, 240, 255, 0.1);
+            border: 1px solid rgba(0, 240, 255, 0.2);
+            color: var(--accent-blue);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-family: var(--font-mono);
+            margin-bottom: 1.5rem;
+        }
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            letter-spacing: -1px;
+        }
+        .gradient-text {
+            background: var(--gradient-accent);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero-bio {
+            color: var(--text-muted);
+            font-size: 1.15rem;
+            margin-bottom: 2rem;
+            line-height: 1.7;
+        }
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            padding: 1.5rem 0;
+            border-top: 1px solid var(--border-color);
+            margin-bottom: 2rem;
+        }
+        .stat-num {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--text-main);
+            font-family: var(--font-mono);
+        }
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .btn-primary {
+            background: var(--text-main);
+            color: var(--bg-dark);
+            border: none;
+        }
+        .btn-primary:hover {
+            background: #fff;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(255, 255, 255, 0.2);
+        }
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+        }
+        .btn-secondary:hover {
+            border-color: var(--text-muted);
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        /* Image Placeholder Box Styling */
+        .img-placeholder-box {
+            position: relative;
+            background: #121824;
+            border: 2px dashed var(--border-glow);
+            border-radius: 16px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            text-align: center;
+            transition: border-color 0.3s ease;
+        }
+        .img-placeholder-box:hover {
+            border-color: var(--accent-blue);
+        }
+        .img-placeholder-box img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 2;
+        }
+        .img-placeholder-box img:not([src]), 
+        .img-placeholder-box img[src=""] {
+            display: none;
+        }
+        .placeholder-icon {
+            color: var(--accent-blue);
+            margin-bottom: 1rem;
+        }
+        .placeholder-title {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+        .placeholder-sub {
+            font-size: 0.8rem;
+            color: var(--text-dim);
+            font-family: var(--font-mono);
+        }
+
+        .hero-img-container {
+            height: 440px;
+            width: 100%;
+        }
+
+        /* ==========================================================================
+           4. PROJECTS SECTION
+           ========================================================================== */
+        #projects {
+            padding: 100px 0;
+            border-top: 1px solid var(--border-color);
+        }
+        .section-header {
+            margin-bottom: 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+        .section-subtitle {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            margin-top: 0.5rem;
+        }
+
+        /* Filter Tabs */
+        .filter-tabs {
+            display: flex;
+            gap: 0.5rem;
+            background: var(--bg-card);
+            padding: 6px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+        .filter-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .filter-btn.active, .filter-btn:hover {
+            color: var(--text-main);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        /* Project Cards Grid */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+        .project-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+        }
+        .project-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--border-glow);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+        .project-card-img {
+            height: 220px;
+            width: 100%;
+            border-bottom: 1px solid var(--border-color);
+            border-radius: 0;
+        }
+        .project-card-body {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+        .project-tag {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: var(--accent-blue);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+        .project-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+        .project-desc {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 1rem;
+        }
+        .tech-badge {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: var(--text-muted);
+            padding: 3px 10px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-family: var(--font-mono);
+        }
+        .card-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--text-main);
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-top: auto;
+        }
+        .card-link i {
+            transition: transform 0.2s ease;
+        }
+        .project-card:hover .card-link i {
+            transform: translateX(4px);
+        }
+
+        /* ==========================================================================
+           5. RESUME & EXPERTISE SECTION
+           ========================================================================== */
+        #resume {
+            padding: 100px 0;
+            border-top: 1px solid var(--border-color);
+        }
+        .resume-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .resume-subtitle {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Timeline Items */
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+            border-left: 2px solid var(--border-color);
+        }
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2.5rem;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: calc(-2rem - 6px);
+            top: 4px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--accent-blue);
+            box-shadow: 0 0 10px var(--accent-blue);
+        }
+        .timeline-date {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: var(--accent-blue);
+            margin-bottom: 0.25rem;
+        }
+        .timeline-role {
+            font-size: 1.15rem;
+            font-weight: 700;
+        }
+        .timeline-org {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 0.75rem;
+            font-weight: 500;
+        }
+        .timeline-bullets {
+            list-style: none;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        .timeline-bullets li {
+            position: relative;
+            padding-left: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+        .timeline-bullets li::before {
+            content: "▸";
+            position: absolute;
+            left: 0;
+            color: var(--text-dim);
+        }
+
+        /* Skill Cards Matrix */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+        .skill-category-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 1.5rem;
+            border-radius: 12px;
+        }
+        .skill-cat-title {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .skill-chip {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        /* Education Card */
+        .edu-card {
+            background: linear-gradient(135deg, rgba(16, 22, 34, 0.8) 0%, rgba(22, 30, 46, 0.8) 100%);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        /* ==========================================================================
+           6. FOOTER & MODAL
+           ========================================================================== */
+        footer {
+            border-top: 1px solid var(--border-color);
+            padding: 4rem 0 2rem;
+            margin-top: 4rem;
+        }
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        .footer-text {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            transition: all 0.3s ease;
+        }
+        .social-icon:hover {
+            color: var(--accent-blue);
+            border-color: var(--accent-blue);
+            transform: translateY(-2px);
+        }
+
+        /* Modal Details Styling */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(4, 6, 10, 0.85);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+        .modal-overlay.active {
+            display: flex;
+        }
+        .modal-content {
+            background: var(--bg-card);
+            border: 1px solid var(--border-glow);
+            width: 100%;
+            max-width: 750px;
+            max-height: 85vh;
+            border-radius: 20px;
+            overflow-y: auto;
+            position: relative;
+            padding: 2.5rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+        }
+        .modal-close {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: rgba(255,255,255,0.05);
+            border: none;
+            color: var(--text-muted);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-close:hover {
+            color: var(--text-main);
+            background: rgba(255,255,255,0.1);
+        }
+
+        /* Responsive Layout Adjustments */
+        @media (max-width: 900px) {
+            .hero-grid, .resume-layout {
+                grid-template-columns: 1fr;
+            }
+            .hero-title {
+                font-size: 2.6rem;
+            }
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Glows -->
+    <div class="glow-bg">
+        <div class="glow-1"></div>
+        <div class="glow-2"></div>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav>
+        <div class="container nav-inner">
+            <a href="#home" class="logo">
+                MADHAV HADAGALI <span class="logo-badge">ME / BME</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#resume">Resume & Skills</a></li>
+            </ul>
+            <a href="mailto:madhav.hadagali@gmail.com" class="nav-cta">Get in Touch</a>
+        </div>
+    </nav>
+
+    <main class="container">
+
+        <!-- ==========================================================================
+           SECTION 1: HOME & BIO
+           ========================================================================== -->
+        <section id="home">
+            <div class="hero-grid">
+                <div>
+                    <div class="tag-pill">
+                        <i data-lucide="cpu"></i> Mechanical & Biomedical Robotics
+                    </div>
+                    <h1 class="hero-title">
+                        Engineering mechanisms for <span class="gradient-text">robotic health & precision motion.</span>
+                    </h1>
+                    
+                    <!-- EDITABLE BIO / ABOUT ME -->
+                    <p class="hero-bio">
+                        Hi, I’m <strong>Madhav Hadagali</strong>, a Mechanical Engineering student at Rutgers University (GPA: 3.9/4.0) specializing in the bridge between mechanical design, computer vision, and biomedical automation. From designing precision mechanical adapters for venipuncture surgical robotics at Venibot Lab to culturing tissue scaffolds, I engineer electro-mechanical systems engineered for real-world impact.
+                    </p>
+
+                    <div class="hero-stats">
+                        <div>
+                            <div class="stat-num">3.9</div>
+                            <div class="stat-label">Rutgers Engineering GPA</div>
+                        </div>
+                        <div>
+                            <div class="stat-num">2+</div>
+                            <div class="stat-label">Research Labs (Venibot/Stevens)</div>
+                        </div>
+                        <div>
+                            <div class="stat-num">6+</div>
+                            <div class="stat-label">CAD / Embedded Projects</div>
+                        </div>
+                    </div>
+
+                    <div class="btn-group">
+                        <a href="#projects" class="btn btn-primary">
+                            Explore Projects <i data-lucide="arrow-right"></i>
+                        </a>
+                        <a href="#resume" class="btn btn-secondary">
+                            View Experience <i data-lucide="file-text"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- PROFILE PICTURE PLACEHOLDER CONTAINER -->
+                <div>
+                    <div class="img-placeholder-box hero-img-container">
+                        <!-- 
+                            ==============================================================
+                            IMAGE PLACEHOLDER: MAIN PROFILE HEADSHOT PHOTO
+                            To replace: Put your photo in the folder and change src below.
+                            Example: <img src="madhav-headshot.jpg" alt="Madhav Hadagali">
+                            ==============================================================
+                        -->
+                        <img src="" alt="Madhav Headshot Placeholder" id="hero-img-element">
+                        
+                        <i data-lucide="user" class="placeholder-icon" style="width: 48px; height: 48px;"></i>
+                        <div class="placeholder-title">📸 Insert Profile Photo Here</div>
+                        <div class="placeholder-sub">Recommended: Professional headshot or lab photo (Aspect ratio: 1:1 or 4:5)</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+           SECTION 2: PROJECTS
+           ========================================================================== -->
+        <section id="projects">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">Featured Work & Projects</h2>
+                    <p class="section-subtitle">Bridging mechanical assemblies, robotics, and biomechanical vision systems.</p>
+                </div>
+                
+                <!-- Filter Tabs -->
+                <div class="filter-tabs">
+                    <button class="filter-btn active" onclick="filterProjects('all')">All</button>
+                    <button class="filter-btn" onclick="filterProjects('bme')">BME & Medical</button>
+                    <button class="filter-btn" onclick="filterProjects('meche')">MechE & CAD</button>
+                    <button class="filter-btn" onclick="filterProjects('software')">Software & CV</button>
+                </div>
+            </div>
+
+            <div class="projects-grid">
+
+                <!-- PROJECT 1: VENIBOT ROBOTICS -->
+                <div class="project-card" data-category="bme meche" onclick="openModal('venibot')">
+                    <div class="img-placeholder-box project-card-img">
+                        <!-- 
+                            ==============================================================
+                            IMAGE PLACEHOLDER: VENIBOT ROBOTIC ADAPTER CAD / LAB PHOTO
+                            Example: <img src="projects/venibot-cad.jpg" alt="Venibot">
+                            ==============================================================
+                        -->
+                        <img src="" alt="Venibot Assembly">
+                        <i data-lucide="bot" class="placeholder-icon"></i>
+                        <div class="placeholder-title">Venibot CAD / Hardware Photo</div>
+                        <div class="placeholder-sub">SolidWorks/Fusion 360 Assembly</div>
+                    </div>
+                    <div class="project-card-body">
+                        <div class="project-tag">Biomedical Robotics • Research Lab</div>
+                        <h3 class="project-title">Venibot Automated Venipuncture System</h3>
+                        <p class="project-desc">Designed precision mechanical adapters enabling component integration across multi-generation robotic venipuncture prototypes.</p>
+                        <div class="tech-stack">
+                            <span class="tech-badge">SolidWorks</span>
+                            <span class="tech-badge">Fusion 360</span>
+                            <span class="tech-badge">LabVIEW</span>
+                            <span class="tech-badge">3D Printing</span>
+                        </div>
+                        <div class="card-link">View Project Details <i data-lucide="arrow-right" style="width: 16px;"></i></div>
+                    </div>
+                </div>
+
+                <!-- PROJECT 2: COMPUTER VISION FORM ANALYSIS -->
+                <div class="project-card" data-category="software bme" onclick="openModal('cv-form')">
+                    <div class="img-placeholder-box project-card-img">
+                        <!-- 
+                            ==============================================================
+                            IMAGE PLACEHOLDER: COMPUTER VISION POSE ESTIMATION SCREENSHOT
+                            Example: <img src="projects/cv-pose.jpg" alt="Exercise CV">
+                            ==============================================================
+                        -->
+                        <img src="" alt="Computer Vision Exercise Analysis">
+                        <i data-lucide="activity" class="placeholder-icon"></i>
+                        <div class="placeholder-title">MediaPipe Pose Analysis Screenshot</div>
+                        <div class="placeholder-sub">Overlaid biomechanical keypoints UI</div>
+                    </div>
+                    <div class="project-card-body">
+                        <div class="project-tag">Biomechanical AI • Computer Vision</div>
+                        <h3 class="project-title">Exercise Form Biomechanical Analysis</h3>
+                        <p class="project-desc">Real-time computer vision software running body-relative biomechanical algorithms to evaluate exercise joint landmark alignment.</p>
+                        <div class="tech-stack">
+                            <span class="tech-badge">Python</span>
+                            <span class="tech-badge">OpenCV</span>
+                            <span class="tech-badge">MediaPipe</span>
+                            <span class="tech-badge">Kinematics</span>
+                        </div>
+                        <div class="card-link">View Project Details <i data-lucide="arrow-right" style="width: 16px;"></i></div>
+                    </div>
+                </div>
+
+                <!-- PROJECT 3: PILLOWCASE SMART ALARM -->
+                <div class="project-card" data-category="bme meche" onclick="openModal('smart-alarm')">
+                    <div class="img-placeholder-box project-card-img">
+                        <!-- 
+                            ==============================================================
+                            IMAGE PLACEHOLDER: SMART ALARM PROTOTYPE / ARDUINO ENCLOSURE
+                            Example: <img src="projects/smart-alarm.jpg" alt="Pillowcase Smart Alarm">
+                            ==============================================================
+                        -->
+                        <img src="" alt="Smart Alarm Prototype">
+                        <i data-lucide="shield-alert" class="placeholder-icon"></i>
+                        <div class="placeholder-title">Smart Alarm Hardware Photo</div>
+                        <div class="placeholder-sub">3D-printed enclosure & Arduino circuit</div>
+                    </div>
+                    <div class="project-card-body">
+                        <div class="project-tag">Medical Device • Embedded Systems</div>
+                        <h3 class="project-title">Pillowcase Smart Safety Alarm</h3>
+                        <p class="project-desc">Arduino-driven movement monitoring system using custom 3D-printed enclosures designed for non-invasive patient safety tracking.</p>
+                        <div class="tech-stack">
+                            <span class="tech-badge">Arduino</span>
+                            <span class="tech-badge">C++</span>
+                            <span class="tech-badge">CAD Enclosures</span>
+                            <span class="tech-badge">Sensors</span>
+                        </div>
+                        <div class="card-link">View Project Details <i data-lucide="arrow-right" style="width: 16px;"></i></div>
+                    </div>
+                </div>
+
+                <!-- PROJECT 4: FRICTION DRIVE E-BIKE -->
+                <div class="project-card" data-category="meche" onclick="openModal('ebike')">
+                    <div class="img-placeholder-box project-card-img">
+                        <!-- 
+                            ==============================================================
+                            IMAGE PLACEHOLDER: E-BIKE FRICTION DRIVE MOUNT PHOTO
+                            Example: <img src="projects/ebike-mount.jpg" alt="Ebike Friction Mount">
+                            ==============================================================
+                        -->
+                        <img src="" alt="E-bike Friction Drive Mount">
+                        <i data-lucide="bike" class="placeholder-icon"></i>
+                        <div class="placeholder-title">E-Bike Motor Mount Photo</div>
+                        <div class="placeholder-sub">Fusion 360 prototype mount on bike frame</div>
+                    </div>
+                    <div class="project-card-body">
+                        <div class="project-tag">Mechanical Design • Rapid Prototyping</div>
+                        <h3 class="project-title">Friction Drive Electric Bicycle</h3>
+                        <p class="project-desc">Fabricated custom motor mount brackets repurposing scooter powertrains into an e-bike system under a tight $60 design budget.</p>
+                        <div class="tech-stack">
+                            <span class="tech-badge">Fusion 360</span>
+                            <span class="tech-badge">3D Printing</span>
+                            <span class="tech-badge">Electromechanical</span>
+                        </div>
+                        <div class="card-link">View Project Details <i data-lucide="arrow-right" style="width: 16px;"></i></div>
+                    </div>
+                </div>
+
+                <!-- PROJECT 5: RU AIRBORNE AEROSTRUCTURES -->
+                <div class="project-card" data-category="meche" onclick="openModal('aiaa')">
+                    <div class="img-placeholder-box project-card-img">
+                        <!-- 
+                            ==============================================================
+                            IMAGE PLACEHOLDER: AIAA AIRCRAFT WING SOLIDWORKS RENDER
+                            Example: <img src="projects/wing-cad.jpg" alt="SolidWorks Wing Model">
+                            ==============================================================
+                        -->
+                        <img src="" alt="AIAA Competition Aircraft Wing">
+                        <i data-lucide="plane" class="placeholder-icon"></i>
+                        <div class="placeholder-title">Aircraft Wing Assembly CAD</div>
+                        <div class="placeholder-sub">SolidWorks Ribs, Stringers & Flaps</div>
+                    </div>
+                    <div class="project-card-body">
+                        <div class="project-tag">Aerospace • Structural Engineering</div>
+                        <h3 class="project-title">RU Airborne Competition Aircraft Structural Wing</h3>
+                        <p class="project-desc">Designed high-strength lightweight wing models complete with structural ribs, internal stringers, and control surfaces for national AIAA collegiate competition.</p>
+                        <div class="tech-stack">
+                            <span class="tech-badge">SolidWorks</span>
+                            <span class="tech-badge">Structural FEA</span>
+                            <span class="tech-badge">Aero Design</span>
+                        </div>
+                        <div class="card-link">View Project Details <i data-lucide="arrow-right" style="width: 16px;"></i></div>
+                    </div>
+                </div>
+
+                <!-- PROJECT 6: TISSUE SCAFFOLD CULTURING -->
+                <div class="project-card" data-category="bme" onclick="openModal('tissue')">
+                    <div class="img-placeholder-box project-card-img">
+                        <!-- 
+                            ==============================================================
+                            IMAGE PLACEHOLDER: ELECTROSPINNING / HYDROGELS LAB PHOTO
+                            Example: <img src="projects/electrospinning.jpg" alt="Tissue Scaffolds">
+                            ==============================================================
+                        -->
+                        <img src="" alt="Electrospinning Tissue Scaffold">
+                        <i data-lucide="flask-conical" class="placeholder-icon"></i>
+                        <div class="placeholder-title">Tissue Engineering Lab Photo</div>
+                        <div class="placeholder-sub">Electrospun scaffold / Hydrogel setup</div>
+                    </div>
+                    <div class="project-card-body">
+                        <div class="project-tag">Tissue Engineering • Stevens Lab</div>
+                        <h3 class="project-title">Tissue Scaffold Culturing & Electrospinning</h3>
+                        <p class="project-desc">Cultured 10+ tissue scaffolds, conducted electrospinning and hydrogel experiments, and performed statistical data evaluation.</p>
+                        <div class="tech-stack">
+                            <span class="tech-badge">Bio-Fab</span>
+                            <span class="tech-badge">Electrospinning</span>
+                            <span class="tech-badge">Hydrogels</span>
+                            <span class="tech-badge">Data Analysis</span>
+                        </div>
+                        <div class="card-link">View Project Details <i data-lucide="arrow-right" style="width: 16px;"></i></div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+           SECTION 3: RESUME & SKILLS
+           ========================================================================== -->
+        <section id="resume">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">Resume & Qualifications</h2>
+                    <p class="section-subtitle">Academic background, laboratory research, and practical engineering skills.</p>
+                </div>
+                <a href="#" onclick="alert('Attach your Resume PDF link here!')" class="btn btn-secondary">
+                    <i data-lucide="download"></i> Download Full CV (PDF)
+                </a>
+            </div>
+
+            <div class="resume-layout">
+                <!-- Left: Experience Timeline -->
+                <div>
+                    <h3 class="resume-subtitle"><i data-lucide="briefcase"></i> Research & Experience</h3>
+                    
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-date">05/2026 – PRESENT</div>
+                            <div class="timeline-role">Lab Research Assistant</div>
+                            <div class="timeline-org">Venibot Lab – Rutgers University</div>
+                            <ul class="timeline-bullets">
+                                <li>Designed custom mechanical adapter components to integrate hardware across two generations of automated venipuncture surgical robots.</li>
+                                <li>Analyzed LabVIEW & Python control code to trace electrical pinouts, signals, and hardware functionality.</li>
+                                <li>Transferred SolidWorks CAD assemblies to Fusion 360 for prototype fabrication and precision 3D printing.</li>
+                            </ul>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="timeline-date">06/2024 – 08/2024</div>
+                            <div class="timeline-role">Lab Research Assistant</div>
+                            <div class="timeline-org">Stevens Institute of Technology</div>
+                            <ul class="timeline-bullets">
+                                <li>Created and cultured 10+ tissue scaffolds and monitored cell growth over time.</li>
+                                <li>Conducted experiments in electrospinning and hydrogel synthetic matrix fabrication.</li>
+                                <li>Utilized statistical software for dataset analysis and literature research support.</li>
+                            </ul>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="timeline-date">08/2025 – PRESENT</div>
+                            <div class="timeline-role">Aerostructures Team Member</div>
+                            <div class="timeline-org">RU Airborne – AIAA (Rutgers)</div>
+                            <ul class="timeline-bullets">
+                                <li>Engineered optimized wing rib and stringer CAD structural models in SolidWorks for collegiate aerospace competition aircraft.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Skills & Education -->
+                <div>
+                    <h3 class="resume-subtitle"><i data-lucide="wrench"></i> Technical Toolkit</h3>
+                    
+                    <div class="skills-grid">
+                        <div class="skill-category-card">
+                            <div class="skill-cat-title"><i data-lucide="layers"></i> CAD & Mechanical Design</div>
+                            <div class="skill-tags">
+                                <span class="skill-chip">SolidWorks</span>
+                                <span class="skill-chip">Fusion 360</span>
+                                <span class="skill-chip">Onshape</span>
+                                <span class="skill-chip">Structural CAD</span>
+                                <span class="skill-chip">Rapid Prototyping</span>
+                            </div>
+                        </div>
+
+                        <div class="skill-category-card">
+                            <div class="skill-cat-title"><i data-lucide="heart-pulse"></i> Biomedical & Bio-Fabrication</div>
+                            <div class="skill-tags">
+                                <span class="skill-chip">Robotic Venipuncture</span>
+                                <span class="skill-chip">Tissue Culturing</span>
+                                <span class="skill-chip">Electrospinning</span>
+                                <span class="skill-chip">Hydrogels</span>
+                                <span class="skill-chip">Biomechanical Kinematics</span>
+                            </div>
+                        </div>
+
+                        <div class="skill-category-card">
+                            <div class="skill-cat-title"><i data-lucide="code"></i> Computing & Electronics</div>
+                            <div class="skill-tags">
+                                <span class="skill-chip">Python</span>
+                                <span class="skill-chip">OpenCV / MediaPipe</span>
+                                <span class="skill-chip">MATLAB</span>
+                                <span class="skill-chip">Java</span>
+                                <span class="skill-chip">C++ / Arduino</span>
+                                <span class="skill-chip">LabVIEW</span>
+                                <span class="skill-chip">3D Printing (FDM)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Education -->
+                    <div class="edu-card">
+                        <h4 style="font-size: 1.1rem; font-weight:700; margin-bottom: 0.5rem;">Rutgers University New Brunswick</h4>
+                        <div style="color: var(--accent-blue); font-family: var(--font-mono); font-size:0.85rem; margin-bottom: 0.5rem;">
+                            B.S. in Mechanical Engineering | GPA: 3.9 / 4.0
+                        </div>
+                        <p style="font-size:0.85rem; color: var(--text-muted);">
+                            <strong>Relevant Coursework:</strong> Analytical Physics, Calc III, Gen Chem 2 for Engineers, Mechanics Statics, Intro to Data-Driven Design & Engineering Applications, Intro to Experimentation, Advanced Java Programming (Johns Hopkins CTY).
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <div style="font-weight: 800; font-size:1.2rem;">Madhav Hadagali</div>
+                    <div class="footer-text">Plainsboro / New Brunswick, NJ • madhav.hadagali@gmail.com</div>
+                </div>
+                <div class="social-links">
+                    <a href="mailto:madhav.hadagali@gmail.com" class="social-icon" title="Email"><i data-lucide="mail"></i></a>
+                    <a href="#" class="social-icon" title="LinkedIn Placeholder"><i data-lucide="linkedin"></i></a>
+                    <a href="#" class="social-icon" title="GitHub Placeholder"><i data-lucide="github"></i></a>
+                </div>
+            </div>
+            <div style="text-align: center; color: var(--text-dim); font-size: 0.8rem; border-top: 1px solid var(--border-color); padding-top: 1.5rem;">
+                © 2026 Madhav Hadagali. Designed for Mechanical & Biomedical Engineering Applications.
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE PROJECT MODAL POPUP -->
+    <div class="modal-overlay" id="projectModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()"><i data-lucide="x"></i></button>
+            <div id="modalBody">
+                <!-- Dynamic Content Loaded via JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Modal Project Details Data
+        const projectData = {
+            'venibot': {
+                title: "Venibot Automated Venipuncture Robotic Integration",
+                tag: "Biomedical Robotics • Venibot Lab",
+                desc: "At Rutgers Venibot Lab, I designed custom structural components and mechanical mounting adapters to bridge physical discrepancies between legacy components and current venipuncture robot iterations.",
+                bullets: [
+                    "Engineered mechanical adapters facilitating integration between otherwise incompatible mechanical & sensor components.",
+                    "Analyzed LabVIEW & Python control scripts to resolve hardware pinout mapping and power/signal routing.",
+                    "Migrated SolidWorks CAD models to Fusion 360 to prepare assemblies for rapid FDM 3D printing and physical testing."
+                ],
+                tech: ["SolidWorks", "Fusion 360", "LabVIEW", "Python Pinout Analysis", "3D Printing"]
+            },
+            'cv-form': {
+                title: "Real-Time Biomechanical Exercise Form Analyzer",
+                tag: "Computer Vision & Kinematics",
+                desc: "A custom Python computer vision application built using OpenCV and Google MediaPipe pose estimation designed to analyze movement form during resistance exercises.",
+                bullets: [
+                    "Engineered body-relative biomechanical algorithms calculating joint angle vectors across dynamic skeletal keypoints.",
+                    "Accounted for user body proportion variations using normalized anatomical landmark ratios.",
+                    "Iteratively debugged dependency and runtime performance to achieve real-time 30+ FPS feedback."
+                ],
+                tech: ["Python", "OpenCV", "MediaPipe", "Biomechanics Algorithm", "Vector Math"]
+            },
+            'smart-alarm': {
+                title: "Pillowcase Embedded Smart Safety Alarm System",
+                tag: "Medical Device • Embedded C++",
+                desc: "Designed an automated patient safety monitoring system seamlessly integrated into pillowcase textiles to detect movement anomalies and mitigate hospital fall risks.",
+                bullets: [
+                    "Integrated pressure/flex sensors with an Arduino micro-controller programmed in embedded C++.",
+                    "Designed ergonomic, low-profile 3D-printed component enclosures prioritizing patient comfort and component durability.",
+                    "Conducted empirical testing to optimize real-time trigger responsiveness and eliminate false positives."
+                ],
+                tech: ["Arduino", "Embedded C++", "CAD Enclosure", "Sensor Integration", "Prototyping"]
+            },
+            'ebike': {
+                title: "Friction Drive Electric Bicycle Conversion",
+                tag: "Mechanical Design & Fabrication",
+                desc: "Repurposed a brushless motor powertrain and battery unit from an electric scooter into a custom rear-wheel friction drive conversion kit for a standard bicycle.",
+                bullets: [
+                    "Modelled structural mounting brackets in Fusion 360 engineered to withstand motor torque and vibration.",
+                    "Iteratively prototyped mounts with 3D printing to refine fitment, load distribution, and mechanical strength.",
+                    "Completed the functional e-bike within a strict $60 budget constraint."
+                ],
+                tech: ["Fusion 360", "Mechanical Design", "3D Printing", "Budget Engineering", "Electrical Assembly"]
+            },
+            'aiaa': {
+                title: "RU Airborne Aerostructures Competition Wing",
+                tag: "Aeronautics & Structural Design",
+                desc: "As an official member of the RU Airborne Aerostructures team, designed internal lightweight wing structures for national collegiate competitions.",
+                bullets: [
+                    "Created complete parametric assemblies including structural ribs, longitudinal stringers, and trailing edge flaps in SolidWorks.",
+                    "Applied mechanical strength-to-weight principles to balance structural integrity with aerodynamic efficiency."
+                ],
+                tech: ["SolidWorks", "Structural Analysis", "Aerostructures", "Assembly Modeling"]
+            },
+            'tissue': {
+                title: "Tissue Scaffold Culturing & Electrospinning Research",
+                tag: "Bio-Fabrication • Stevens Lab",
+                desc: "Conducted laboratory research focused on biomaterial scaffold fabrication and cell growth analysis.",
+                bullets: [
+                    "Fabricated and maintained 10+ tissue culture scaffold samples over extended growth timelines.",
+                    "Operated bio-fabrication equipment including electrospinning setups and hydrogel matrices.",
+                    "Executed statistical analysis on laboratory data to evaluate material performance trends."
+                ],
+                tech: ["Electrospinning", "Hydrogels", "Tissue Culture", "Statistical Analysis", "Lab Protocols"]
+            }
+        };
+
+        // Open Modal Function
+        function openModal(id) {
+            const item = projectData[id];
+            if (!item) return;
+
+            const modalBody = document.getElementById('modalBody');
+            modalBody.innerHTML = `
+                <div style="font-family:var(--font-mono); font-size:0.8rem; color:var(--accent-blue); text-transform:uppercase; margin-bottom:0.5rem;">${item.tag}</div>
+                <h2 style="font-size:1.8rem; font-weight:800; margin-bottom:1rem;">${item.title}</h2>
+                <p style="color:var(--text-muted); margin-bottom:1.5rem; font-size:1rem;">${item.desc}</p>
+                
+                <div class="img-placeholder-box" style="height:220px; margin-bottom:1.5rem;">
+                    <i data-lucide="image" class="placeholder-icon"></i>
+                    <div class="placeholder-title">📸 Insert Detailed CAD / System Diagram Here</div>
+                    <div class="placeholder-sub">Replace in code inside project modal handler</div>
+                </div>
+
+                <h4 style="font-size:1.05rem; font-weight:700; margin-bottom:0.75rem;">Key Engineering Contributions:</h4>
+                <ul style="list-style:none; color:var(--text-muted); margin-bottom:1.5rem; font-size:0.95rem;">
+                    ${item.bullets.map(b => `<li style="margin-bottom:0.5rem; padding-left:1.2rem; position:relative;"><span style="position:absolute; left:0; color:var(--accent-blue);">▸</span>${b}</li>`).join('')}
+                </ul>
+
+                <h4 style="font-size:1.05rem; font-weight:700; margin-bottom:0.75rem;">Technologies & Methods:</h4>
+                <div class="tech-stack">
+                    ${item.tech.map(t => `<span class="tech-badge" style="border-color:var(--accent-blue); color:var(--text-main);">${t}</span>`).join('')}
+                </div>
+            `;
+            
+            document.getElementById('projectModal').classList.add('active');
+            lucide.createIcons();
+        }
+
+        // Close Modal
+        function closeModal() {
+            document.getElementById('projectModal').classList.remove('active');
+        }
+
+        // Filter Projects Function
+        function filterProjects(category) {
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            const cards = document.querySelectorAll('.project-card');
+            cards.forEach(card => {
+                const cardCats = card.getAttribute('data-category');
+                if (category === 'all' || cardCats.includes(category)) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
