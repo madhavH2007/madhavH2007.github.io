@@ -806,7 +806,7 @@
                             Example: <img src="projects/cv-pose.jpg" alt="Exercise CV">
                             ==============================================================
                         -->
-                        <img src="" alt="Computer Vision Exercise Analysis">
+                        <img src="pushupMain.png" alt="Computer Vision Exercise Analysis">
                         <i data-lucide="activity" class="placeholder-icon"></i>
                         <div class="placeholder-title">MediaPipe Pose Analysis Screenshot</div>
                         <div class="placeholder-sub">Overlaid biomechanical keypoints UI</div>
@@ -1084,10 +1084,12 @@
         lucide.createIcons();
 
         // Modal Project Details Data
+        // Modal Project Details Data (Type your picture filenames right here!)
         const projectData = {
             'venibot': {
                 title: "Venibot Automated Venipuncture Robotic Integration",
                 tag: "Biomedical Robotics • Venibot Lab",
+                image: "HeadshotRed.jpeg", // <-- Replace with your image file name
                 desc: "At Rutgers Venibot Lab, I designed custom structural components and mechanical mounting adapters to bridge physical discrepancies between legacy components and current venipuncture robot iterations.",
                 bullets: [
                     "Engineered mechanical adapters facilitating integration between otherwise incompatible mechanical & sensor components.",
@@ -1099,6 +1101,7 @@
             'cv-form': {
                 title: "Real-Time Biomechanical Exercise Form Analyzer",
                 tag: "Computer Vision & Kinematics",
+                image: "pushup5.png", // <-- Replace with your image file name
                 desc: "A custom Python computer vision application built using OpenCV and Google MediaPipe pose estimation designed to analyze movement form during resistance exercises.",
                 bullets: [
                     "Engineered body-relative biomechanical algorithms calculating joint angle vectors across dynamic skeletal keypoints.",
@@ -1110,6 +1113,7 @@
             'smart-alarm': {
                 title: "Pillowcase Embedded Smart Safety Alarm System",
                 tag: "Medical Device • Embedded C++",
+                image: "Alarm3.png", // <-- Replace with your image file name
                 desc: "Designed an automated patient safety monitoring system seamlessly integrated into pillowcase textiles to detect movement anomalies and mitigate hospital fall risks.",
                 bullets: [
                     "Integrated pressure/flex sensors with an Arduino micro-controller programmed in embedded C++.",
@@ -1121,6 +1125,7 @@
             'ebike': {
                 title: "Friction Drive Electric Bicycle Conversion",
                 tag: "Mechanical Design & Fabrication",
+                image: "Alarm1.jpeg", // <-- Replace with your image file name
                 desc: "Repurposed a brushless motor powertrain and battery unit from an electric scooter into a custom rear-wheel friction drive conversion kit for a standard bicycle.",
                 bullets: [
                     "Modelled structural mounting brackets in Fusion 360 engineered to withstand motor torque and vibration.",
@@ -1132,6 +1137,7 @@
             'aiaa': {
                 title: "RU Airborne Aerostructures Competition Wing",
                 tag: "Aeronautics & Structural Design",
+                image: "Alarm2.jpeg", // <-- Replace with your image file name
                 desc: "As an official member of the RU Airborne Aerostructures team, designed internal lightweight wing structures for national collegiate competitions.",
                 bullets: [
                     "Created complete parametric assemblies including structural ribs, longitudinal stringers, and trailing edge flaps in SolidWorks.",
@@ -1142,6 +1148,7 @@
             'tissue': {
                 title: "Tissue Scaffold Culturing & Electrospinning Research",
                 tag: "Bio-Fabrication • Stevens Lab",
+                image: "HeadshotRed.jpeg", // <-- Replace with your image file name
                 desc: "Conducted laboratory research focused on biomaterial scaffold fabrication and cell growth analysis.",
                 bullets: [
                     "Fabricated and maintained 10+ tissue culture scaffold samples over extended growth timelines.",
@@ -1163,10 +1170,9 @@
                 <h2 style="font-size:1.8rem; font-weight:800; margin-bottom:1rem;">${item.title}</h2>
                 <p style="color:var(--text-muted); margin-bottom:1.5rem; font-size:1rem;">${item.desc}</p>
                 
-                <div class="img-placeholder-box" style="height:220px; margin-bottom:1.5rem;">
-                    <i data-lucide="image" class="placeholder-icon"></i>
-                    <div class="placeholder-title">📸 Insert Detailed CAD / System Diagram Here</div>
-                    <div class="placeholder-sub">Replace in code inside project modal handler</div>
+                <!-- WORKING MODAL IMAGE -->
+                <div style="width: 100%; height: 260px; border-radius: 12px; overflow: hidden; background: #101622; border: 1px solid #1e293b; margin-bottom: 1.5rem;">
+                    <img src="${item.image}" alt="${item.title}" style="width: 100%; height: 100%; object-fit: cover; display: block;">
                 </div>
 
                 <h4 style="font-size:1.05rem; font-weight:700; margin-bottom:0.75rem;">Key Engineering Contributions:</h4>
